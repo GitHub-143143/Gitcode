@@ -15,6 +15,9 @@ class Solution(object):
         while temp:
             a.append(temp.val)
             temp = temp.next
-        for i in range(len(a)//2):
-            maxi = max(maxi,a[i]+a[-1-i])
+        low , high = 0 , len(a)-1
+        while low <= high:
+            maxi = max(maxi,a[low]+a[high])
+            low += 1
+            high -= 1
         return maxi
